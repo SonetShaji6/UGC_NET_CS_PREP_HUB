@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UGC NET Prep Hub — CS (87) & Paper 1 (00) | 2,300 Solved PYQs</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-badge">NET</div>
+        <div>
+          <h1>UGC NET Prep Hub</h1>
+          <p>CS (87) &amp; Paper 1 (00) • 2,300 PYQs</p>
+        </div>
+      </div>
+
+      <nav class="nav-group" aria-label="Main navigation">
+        <button class="nav-btn active" data-view="dashboard">
+          <span>🏠 Home &amp; Papers</span>
+          <span class="pill" id="nav-total-pill">2300</span>
+        </button>
+        <button class="nav-btn" data-view="bank">
+          <span>📚 Practice PYQs</span>
+          <span class="pill" id="nav-filtered-pill">2300</span>
+        </button>
+        <button class="nav-btn" data-view="sprint">
+          <span>⚡ Formula Sheet</span>
+          <span class="pill">20 Units</span>
+        </button>
+        <button class="nav-btn" data-view="mock">
+          <span>⏱️ Mock Tests</span>
+          <span class="pill">CBT</span>
+        </button>
+        <button class="nav-btn" data-view="bookmarks">
+          <span>🔖 Saved &amp; Mistakes</span>
+          <span class="pill" id="nav-bm-pill">0</span>
+        </button>
+      </nav>
+
+      <details class="sidebar-group" open>
+        <summary class="sidebar-section-title">Paper 2: CS Units (10)</summary>
+        <div class="unit-tree" id="cs-unit-tree"></div>
+      </details>
+
+      <details class="sidebar-group">
+        <summary class="sidebar-section-title">Paper 1: Aptitude Units (10)</summary>
+        <div class="unit-tree" id="p1-unit-tree"></div>
+      </details>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu">☰</button>
+          <strong id="page-title" class="topbar-title">Home &amp; Question Papers</strong>
+        </div>
+
+        <div class="global-finder-wrap">
+          <input
+            class="input global-finder-input"
+            id="global-finder-input"
+            type="search"
+            placeholder="🔍 Quick jump: Dec 2024, OS, Deadlock, NEP 2020, Q45... (Press /)"
+            autocomplete="off"
+          />
+          <div class="global-finder-dropdown" id="global-finder-dropdown" style="display:none"></div>
+        </div>
+
+        <div class="topbar-actions">
+          <span class="sprint-pill" id="today-sprint-pill" title="Questions solved today">Today: 0 Qs</span>
+          <button class="btn btn-sm" id="theme-toggle" title="Toggle Dark/Light Theme">🌙</button>
+          <button class="btn btn-sm" id="reset-progress-btn" title="Reset all saved progress">Reset</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- HOME & PAPERS VIEW -->
+        <section id="view-dashboard">
+          <div class="sprint-hero" id="sprint-banner">
+            <div class="sprint-hero-top">
+              <div>
+                <span class="sprint-countdown-badge">⏳ 48-Hour Exam Sprint • 300 Marks • No Negative Marking</span>
+                <h2>What do you want to do right now?</h2>
+                <p>Pick a quick action below, or click any of the 33 original question papers to start solving immediately.</p>
+              </div>
+              <div class="sprint-checklist-progress" id="sprint-plan-mini"></div>
+            </div>
+            <div class="sprint-actions">
+              <button class="btn btn-primary" id="hero-full-cbt-btn">🎯 Full 150-Q NTA CBT (3h)</button>
+              <button class="btn btn-secondary" id="hero-recent-pyq-btn">🔥 2024–2025 Recent PYQs</button>
+              <button class="btn" id="hero-weak-drill-btn">⚡ Weakest Units Drill (25 Qs)</button>
+              <button class="btn" id="hero-rapid-btn">⏱️ 10-Min Rapid Fire</button>
+              <button class="btn" id="hero-cheat-btn">📘 Open Formula Sheet</button>
+            </div>
+          </div>
+
+          <div class="stats-grid" id="dashboard-stats"></div>
+
+          <!-- DIRECT PAPER PICKER -->
+          <div class="panel">
+            <div class="panel-hdr">
+              <div>
+                <h2>📄 Browse by Question Paper (Click any paper to solve)</h2>
+                <p style="font-size:12.5px;color:var(--muted);margin-top:2px;">Every paper includes 100% of original questions as crisp images with official answer keys.</p>
+              </div>
+              <div class="view-mode-group" id="paper-browser-tabs">
+                <button class="view-mode-btn active" data-pbtab="Paper 2 (Computer Science)">Paper 2: CS (13 Papers)</button>
+                <button class="view-mode-btn" data-pbtab="Paper 1 (General Aptitude)">Paper 1: Aptitude (20 Papers)</button>
+              </div>
+            </div>
+            <div class="paper-grid" id="paper-browser-grid"></div>
+          </div>
+
+          <div class="charts-grid">
+            <div class="panel">
+              <div class="panel-hdr">
+                <h2>Topic-Wise Frequency (Click to practice)</h2>
+                <select class="select" id="dash-paper-filter" style="width:auto">
+                  <option value="ALL">All Papers (CS + Paper 1)</option>
+                  <option value="Paper 2 (Computer Science)">Paper 2: Computer Science</option>
+                  <option value="Paper 1 (General Aptitude)">Paper 1: General Aptitude</option>
+                </select>
+              </div>
+              <div id="topic-chart"></div>
+            </div>
+            <div class="panel">
+              <div class="panel-hdr">
+                <h2>Year-Wise Distribution (2019–2025)</h2>
+              </div>
+              <div id="year-chart"></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-hdr">
+              <h2>Recent Mock Test Results</h2>
+            </div>
+            <div id="test-history-box"></div>
+          </div>
+        </section>
+
+        <!-- QUESTION BANK VIEW (DECLUTTERED) -->
+        <section id="view-bank" style="display:none">
+          <div class="panel bank-toolbar-panel">
+            <div class="bank-primary-bar">
+              <select class="select" id="f-paper">
+                <option value="ALL">All Papers (2,300 Qs)</option>
+                <option value="Paper 2 (Computer Science)">Paper 2: CS (1,300)</option>
+                <option value="Paper 1 (General Aptitude)">Paper 1: Aptitude (1,000)</option>
+              </select>
+              <select class="select" id="f-paper-id">
+                <option value="ALL">All 33 Exam Papers</option>
+              </select>
+              <select class="select" id="f-unit">
+                <option value="ALL">All Units</option>
+              </select>
+              <input class="input" id="f-search" type="search" placeholder="Filter by keyword or Q#..." />
+              <button class="btn btn-sm" id="toggle-more-filters-btn" aria-expanded="false">⚙️ More Filters ▾</button>
+            </div>
+
+            <div class="bank-more-filters" id="bank-more-filters" style="display:none">
+              <div class="quick-chips" id="bank-quick-chips" style="margin-bottom:10px;">
+                <button class="quick-chip active" data-qchip="ALL">All</button>
+                <button class="quick-chip" data-qchip="RECENT">🔥 2024–2025</button>
+                <button class="quick-chip" data-qchip="PASSAGE">📊 DI &amp; Passages</button>
+                <button class="quick-chip" data-qchip="UNATTEMPTED">💡 Unattempted</button>
+                <button class="quick-chip" data-qchip="WRONG">❌ Wrong Only</button>
+                <button class="quick-chip" data-qchip="BOOKMARKED">🔖 Bookmarked</button>
+              </div>
+              <div class="filters" style="margin-bottom:0;">
+                <select class="select" id="f-topic"><option value="ALL">All Topics</option></select>
+                <select class="select" id="f-subtopic"><option value="ALL">All Subtopics</option></select>
+                <select class="select" id="f-year"><option value="ALL">All Years (2019–2025)</option></select>
+                <select class="select" id="f-status">
+                  <option value="ALL">All Statuses</option>
+                  <option value="UNATTEMPTED">Unattempted</option>
+                  <option value="CORRECT">Solved Correctly</option>
+                  <option value="WRONG">Incorrect</option>
+                  <option value="BOOKMARKED">Bookmarked</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="bank-meta-row">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span id="bank-count-label" style="font-size:13px;color:var(--text);font-weight:700;"></span>
+                <button class="btn btn-sm" id="clear-filters-btn" style="display:none;">✕ Reset Filters</button>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                <div class="view-mode-group" role="group" aria-label="Question layout mode">
+                  <button class="view-mode-btn active" id="mode-focus-btn" data-mode="focus">Focus (1 Q)</button>
+                  <button class="view-mode-btn" id="mode-list-btn" data-mode="list">List (20 Qs)</button>
+                </div>
+                <button class="btn btn-sm" id="toggle-guide-btn" style="display:none;">📘 Unit Guide</button>
+                <button class="btn btn-sm btn-primary" id="start-filtered-test-btn">▶ Mock This Set</button>
+              </div>
+            </div>
+
+            <div class="palette" id="bank-palette"></div>
+          </div>
+
+          <div id="topic-guide-container"></div>
+          <div id="question-list-container"></div>
+          <div class="pagination" id="bank-pagination"></div>
+        </section>
+
+        <!-- 48-HOUR FORMULA SHEET & REVISION PLAN VIEW -->
+        <section id="view-sprint" style="display:none">
+          <details class="panel" open>
+            <summary class="panel-hdr" style="cursor:pointer;margin-bottom:0;">
+              <div>
+                <h2>🗓️ 48-Hour Final Revision Plan <span class="badge badge-accent" id="checklist-pct-badge" style="margin-left:8px;">0 / 10</span></h2>
+              </div>
+              <span style="font-size:12px;color:var(--muted);">Click to expand / collapse</span>
+            </summary>
+            <div class="checklist-grid" id="sprint-checklist-box" style="margin-top:14px;"></div>
+          </details>
+
+          <div class="panel">
+            <div class="panel-hdr">
+              <div>
+                <h2>⚡ Formula &amp; Concept Cheat Sheet</h2>
+                <p style="font-size:12.5px;color:var(--muted);margin-top:2px;">Click a unit pill below to jump straight to its formulas, or search across all 20 units.</p>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                <div class="view-mode-group" id="cheat-tab-group">
+                  <button class="view-mode-btn active" data-ctab="CS">Paper 2: CS (10)</button>
+                  <button class="view-mode-btn" data-ctab="P1">Paper 1 (10)</button>
+                  <button class="view-mode-btn" data-ctab="ALL">All 20</button>
+                </div>
+                <input class="input" id="cheat-search" type="search" placeholder="Search formula, NEP, OSI..." style="width:200px;" />
+                <button class="btn btn-sm btn-primary" id="print-cheat-btn">🖨️ Print</button>
+              </div>
+            </div>
+            <div class="quick-chips" id="cheat-jump-pills"></div>
+            <div class="cheat-grid" id="cheat-sheet-grid"></div>
+          </div>
+        </section>
+
+        <!-- MOCK TEST VIEW -->
+        <section id="view-mock" style="display:none">
+          <div id="mock-setup">
+            <div class="mock-presets-grid">
+              <div class="mock-preset-card">
+                <span class="marks-pill">Full Exam Simulation</span>
+                <h3>🎯 Full NTA UGC NET CBT</h3>
+                <p>150 Questions (50 Paper 1 + 100 CS) • 180 Minutes • 300 Marks</p>
+                <button class="btn btn-primary" id="launch-full-cbt-btn">Start 150-Q Exam</button>
+              </div>
+              <div class="mock-preset-card">
+                <span class="marks-pill">Paper 2 Focus</span>
+                <h3>💻 CS Paper 2 Full Mock</h3>
+                <p>100 Computer Science Questions • 120 Minutes • 200 Marks</p>
+                <button class="btn btn-secondary" id="launch-cs100-btn">Start 100-Q CS Mock</button>
+              </div>
+              <div class="mock-preset-card">
+                <span class="marks-pill">Paper 1 Focus</span>
+                <h3>📝 Paper 1 Full Mock</h3>
+                <p>50 General Aptitude Questions • 60 Minutes • 100 Marks</p>
+                <button class="btn" id="launch-p1-50-btn">Start 50-Q Paper 1</button>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-hdr"><h2>Custom / Topic-Specific Mock Test</h2></div>
+              <div class="filters">
+                <select class="select" id="m-paper">
+                  <option value="ALL">All Papers</option>
+                  <option value="Paper 2 (Computer Science)">Paper 2: Computer Science</option>
+                  <option value="Paper 1 (General Aptitude)">Paper 1: General Aptitude</option>
+                </select>
+                <select class="select" id="m-unit"><option value="ALL">All Units</option></select>
+                <select class="select" id="m-year"><option value="ALL">All Years</option></select>
+                <select class="select" id="m-count">
+                  <option value="10">10 Questions (12 mins)</option>
+                  <option value="25" selected>25 Questions (30 mins)</option>
+                  <option value="50">50 Questions (60 mins)</option>
+                  <option value="100">100 Questions (120 mins)</option>
+                </select>
+              </div>
+              <button class="btn btn-primary" id="launch-mock-btn">Start Custom Mock Test</button>
+            </div>
+          </div>
+
+          <div id="mock-runner" style="display:none">
+            <div class="panel" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+              <div>
+                <strong id="mock-progress-lbl">Question 1 of 25</strong>
+                <span class="badge badge-accent" id="mock-timer" style="margin-left:10px;">35:00</span>
+                <span class="marks-pill" id="mock-section-pill" style="margin-left:8px;"></span>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn btn-sm" id="mock-mark-btn">🔖 Mark for Review</button>
+                <button class="btn btn-sm btn-primary" id="mock-submit-btn">Submit Test</button>
+              </div>
+            </div>
+            <div class="panel"><div class="palette" id="mock-palette"></div></div>
+            <div id="mock-question-area"></div>
+            <div style="display:flex;justify-content:space-between;margin-top:12px;">
+              <button class="btn" id="mock-prev-btn">← Previous</button>
+              <button class="btn btn-primary" id="mock-next-btn">Next →</button>
+            </div>
+          </div>
+
+          <div id="mock-results" style="display:none"></div>
+        </section>
+
+        <!-- BOOKMARKS & MISTAKES VIEW -->
+        <section id="view-bookmarks" style="display:none">
+          <div class="panel">
+            <div class="panel-hdr">
+              <h2>Bookmarked Questions &amp; Incorrect Attempts</h2>
+              <div style="display:flex;gap:8px;">
+                <button class="btn btn-sm btn-primary" data-bm-tab="BOOKMARKED">Bookmarked</button>
+                <button class="btn btn-sm" data-bm-tab="WRONG">Incorrect Attempts</button>
+              </div>
+            </div>
+          </div>
+          <div id="bm-list-container"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Image Zoom Lightbox -->
+  <div class="lightbox-backdrop" id="img-lightbox" style="display:none" role="dialog" aria-modal="true">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Close zoom">✕ Close (Esc)</button>
+    <img id="lightbox-img" src="" alt="Zoomed PYQ figure" />
+  </div>
+
+  <script src="data/questions_db.js"></script>
+  <script src="data/topic_guides.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
